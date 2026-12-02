@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import json
-import math
+import os
 import re
 import subprocess
 import sys
@@ -29,9 +29,12 @@ ASSETS = ROOT / "assets" / "promo"
 BUILD = ASSETS / "build"
 BUILD.mkdir(parents=True, exist_ok=True)
 REPORTS = ROOT / "reports"
-FINAL = REPORTS / "Promo_Tugas_Matematika3_2126640012.mp4"
-SRT = REPORTS / "Promo_Tugas_Matematika3_2126640012.srt"
-THUMB = REPORTS / "Promo_Tugas_Matematika3_2126640012_thumb.png"
+VARIANT = os.environ.get("PROMO_VARIANT", "long")
+WIDE = VARIANT == "wide"
+SUFFIX = "_60s" if VARIANT == "short" else ("_16x9" if WIDE else "")
+FINAL = REPORTS / f"Promo_Tugas_Matematika3_2126640012{SUFFIX}.mp4"
+SRT = REPORTS / f"Promo_Tugas_Matematika3_2126640012{SUFFIX}.srt"
+THUMB = REPORTS / f"Promo_Tugas_Matematika3_2126640012{SUFFIX}_thumb.png"
 VOICE = "id-ID-ArdiNeural"
 RATE = "+10%"
 APP_URL = "https://primajlpt-tugas-mtk-3-akhir.streamlit.app"
@@ -40,7 +43,7 @@ SR = 48_000
 # ---------------------------------------------------------------------------
 # Scenes
 # ---------------------------------------------------------------------------
-SCENES = [
+SCENES_LONG = [
     {
         "key": "01_hook",
         "kicker": "PENGENALAN KATA",
@@ -100,8 +103,69 @@ SCENES = [
     },
 ]
 
-GAP_IN = 0.25
-GAP_OUT = 0.35
+SCENES_SHORT = [
+    {
+        "key": "01_hook",
+        "kicker": "PENGENALAN KATA",
+        "narration": (
+            "Coba tebak. Satu detik suara, dan komputer bisa tahu kamu bilang apa. "
+            "Gimana caranya?"
+        ),
+    },
+    {
+        "key": "02_mirip",
+        "kicker": "MASALAHNYA",
+        "narration": (
+            "Masalahnya, banyak kata yang mirip. Left dan right bedanya tipis. "
+            "Telinga kita aja bisa ketipu."
+        ),
+    },
+    {
+        "key": "03_dua_cara",
+        "kicker": "DUA CARA MELIHAT SUARA",
+        "narration": (
+            "Suara dilihat dengan dua cara. DFT itu kayak foto frekuensi. DWT itu zoom "
+            "bertingkat, dari kasar sampai detail."
+        ),
+    },
+    {
+        "key": "04_latihan",
+        "kicker": "CARA BELAJARNYA",
+        "narration": (
+            "Sepuluh kata, dua puluh lima ribu contoh, dilatih pakai Random Forest. "
+            "Seratus pohon voting bareng."
+        ),
+    },
+    {
+        "key": "05_hasil",
+        "kicker": "HASILNYA",
+        "narration": (
+            "Hasilnya, DFT dapat tujuh puluh delapan koma tiga persen. DWT tujuh puluh. "
+            "DFT lebih jeli, dan bedanya nyata."
+        ),
+    },
+    {
+        "key": "06_demo",
+        "kicker": "COBA SENDIRI",
+        "narration": (
+            "Aku bikin web app-nya. Tinggal pilih audio, dan lihat, YES, hampir sembilan "
+            "puluh persen yakin."
+        ),
+    },
+    {
+        "key": "07_penutup",
+        "kicker": "PENASARAN?",
+        "narration": (
+            "Penasaran? Coba sendiri di link deskripsi. Prima Aldrin Hasan, Teknik "
+            "Elektronika PENS."
+        ),
+    },
+]
+
+SCENES = SCENES_SHORT if VARIANT == "short" else SCENES_LONG
+GAP_IN = 0.15 if VARIANT == "short" else 0.25
+GAP_OUT = 0.25 if VARIANT == "short" else 0.35
+DEMO_RATE = 1.25 if VARIANT == "short" else 1.0
 
 
 def run(cmd: list[str], **kw) -> subprocess.CompletedProcess:
@@ -198,14 +262,13 @@ def decode_mp3(path: Path, target: Path) -> np.ndarray:
     return data
 
 
-def make_music(total: float) -> np.ndarray:
+def make_music(total: float, bpm: float = 112.0) -> np.ndarray:
     """Generate a soft, original beat bed (stereo)."""
     n = int(total * SR)
     t = np.arange(n) / SR
     left = np.zeros(n, dtype=np.float64)
     right = np.zeros(n, dtype=np.float64)
 
-    bpm = 112.0
     beat = 60.0 / bpm
     bar = beat * 4
 
@@ -302,7 +365,7 @@ def build_audio(info: dict[str, dict], timeline: dict) -> Path:
         start = int((scene["start"] + GAP_IN) * SR)
         speech[start : start + len(data)] += data
 
-    music = make_music(total + 1.0)
+    music = make_music(total + 1.0, 120.0 if VARIANT == "short" else 112.0)
     music = music[:n]
     if len(music) < n:
         music = np.pad(music, ((0, n - len(music)), (0, 0)))
@@ -328,12 +391,13 @@ def build_audio(info: dict[str, dict], timeline: dict) -> Path:
 # Demo clip
 # ---------------------------------------------------------------------------
 def prepare_demo(scene_duration: float) -> Path:
-    meta = json.loads((ASSETS / "demo_meta.json").read_text(encoding="utf-8"))
+    suffix = "_short" if VARIANT == "short" else ""
+    meta = json.loads((ASSETS / f"demo_meta{suffix}.json").read_text(encoding="utf-8"))
     trim = float(meta.get("trim", 0.0))
-    src = ASSETS / "demo_vertical.webm"
+    src = ASSETS / f"demo_vertical{suffix}.webm"
     available = ffprobe_duration(src) - trim
-    length = min(available, scene_duration - 0.4)
-    out = ASSETS / "demo_promo.mp4"
+    length = min(available, (scene_duration - 0.3) * DEMO_RATE)
+    out = ASSETS / f"demo_promo{suffix}.mp4"
     run(
         [
             "ffmpeg", "-y", "-ss", f"{trim:.3f}", "-i", str(src), "-t", f"{length:.3f}",
@@ -357,6 +421,7 @@ body {
   color: #f4f8fb;
 }
 .stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+.txt, .viz { display: contents; }
 .bg {
   position: absolute; inset: 0;
   background:
@@ -530,78 +595,167 @@ def scene_markup(scene: dict, index: int, demo: Path) -> str:
         )
         return f"""
         <section class="scene hook" data-key="{key}">
-          <div class="wave">{bars}</div>
-          <h1 class="anim">1 detik.<br><em>1 kata.</em></h1>
-          <div class="small anim">Gimana komputer bisa “dengar”?</div>
+          <div class="viz"><div class="wave">{bars}</div></div>
+          <div class="txt">
+            <h1 class="anim">1 detik.<br><em>1 kata.</em></h1>
+            <div class="small anim">Gimana komputer bisa “dengar”?</div>
+          </div>
         </section>"""
     if key == "02_mirip":
         return f"""
         <section class="scene" data-key="{key}">
-          <div class="kicker anim">{kicker}</div>
-          <h1 class="anim">Kata mirip,<br><em>bedanya tipis.</em></h1>
-          <div class="pair anim">
-            <div class="card"><img src="left_spec.png"><div class="tag">LEFT</div><div class="note">0,62 detik</div></div>
-            <div class="card"><img src="right_spec.png"><div class="tag">RIGHT</div><div class="note">0,58 detik</div></div>
+          <div class="txt">
+            <div class="kicker anim">{kicker}</div>
+            <h1 class="anim">Kata mirip,<br><em>bedanya tipis.</em></h1>
+            <div class="sub anim">Telinga bisa ketipu. Apalagi komputer.</div>
           </div>
-          <div class="sub anim" style="margin-top:34px;">Telinga bisa ketipu. Apalagi komputer.</div>
+          <div class="viz">
+            <div class="pair anim">
+              <div class="card"><img src="left_spec.png"><div class="tag">LEFT</div><div class="note">0,62 detik</div></div>
+              <div class="card"><img src="right_spec.png"><div class="tag">RIGHT</div><div class="note">0,58 detik</div></div>
+            </div>
+          </div>
         </section>"""
     if key == "03_dua_cara":
         return f"""
         <section class="scene" data-key="{key}">
-          <div class="kicker anim">{kicker}</div>
-          <h1 class="anim" style="font-size:88px;">Dua cara<br>melihat suara.</h1>
-          <div class="ways">
-            <div class="way anim"><img src="dft_photo.png"><div><div class="label">DFT</div><h3>Foto frekuensi</h3><p>Semua nada diambil sekaligus.</p></div></div>
-            <div class="way dwt anim"><img src="dwt_pyramid.png"><div><div class="label">DWT</div><h3>Zoom bertingkat</h3><p>Dari kasar, turun ke detail kecil.</p></div></div>
+          <div class="txt">
+            <div class="kicker anim">{kicker}</div>
+            <h1 class="anim">Dua cara<br>melihat suara.</h1>
+          </div>
+          <div class="viz">
+            <div class="ways">
+              <div class="way anim"><img src="dft_photo.png"><div><div class="label">DFT</div><h3>Foto frekuensi</h3><p>Semua nada diambil sekaligus.</p></div></div>
+              <div class="way dwt anim"><img src="dwt_pyramid.png"><div><div class="label">DWT</div><h3>Zoom bertingkat</h3><p>Dari kasar, turun ke detail kecil.</p></div></div>
+            </div>
           </div>
         </section>"""
     if key == "04_latihan":
-        dots = "".join("<i></i>" for _ in range(80))
+        dots = "".join("<i></i>" for _ in range(60))
         return f"""
         <section class="scene" data-key="{key}">
-          <div class="kicker anim">{kicker}</div>
-          <h1 class="anim" style="font-size:92px;">Latih seratus<br><em>“pendengar”.</em></h1>
-          <div class="stats">
-            <div class="stat anim"><div class="v" data-count="25000">0</div><div class="k">klip latihan</div></div>
-            <div class="stat anim"><div class="v">10</div><div class="k">kata target</div></div>
+          <div class="txt">
+            <div class="kicker anim">{kicker}</div>
+            <h1 class="anim">Latih seratus<br><em>“pendengar”.</em></h1>
+            <div class="sub anim">Random Forest: banyak pohon, voting bareng.</div>
           </div>
-          <div class="votes anim">{dots}</div>
-          <div class="sub anim">Random Forest: banyak pohon, voting bareng.</div>
+          <div class="viz">
+            <div class="stats">
+              <div class="stat anim"><div class="v" data-count="25000">0</div><div class="k">klip latihan</div></div>
+              <div class="stat anim"><div class="v">10</div><div class="k">kata target</div></div>
+            </div>
+            <div class="votes anim">{dots}</div>
+          </div>
         </section>"""
     if key == "05_hasil":
         return f"""
         <section class="scene" data-key="{key}">
-          <div class="kicker anim">{kicker}</div>
-          <h1 class="anim" style="font-size:92px;">DFT lebih<br><em>jeli.</em></h1>
-          <div class="bars">
-            <div class="bar-row anim"><div class="top"><span class="name">DFT / FFT</span><span class="num" data-num="78.3">0%</span></div><div class="bar dft"><div data-w="78.3"></div></div></div>
-            <div class="bar-row anim"><div class="top"><span class="name">DWT</span><span class="num" data-num="69.7">0%</span></div><div class="bar dwt"><div data-w="69.7"></div></div></div>
-            <div class="bar-row anim"><div class="top"><span class="name">Gabungan</span><span class="num" data-num="76.9">0%</span></div><div class="bar fusion"><div data-w="76.9"></div></div></div>
+          <div class="txt">
+            <div class="kicker anim">{kicker}</div>
+            <h1 class="anim">DFT lebih<br><em>jeli.</em></h1>
+            <div class="badge anim">Beda nyata · p &lt; 0,001</div>
           </div>
-          <div class="badge anim">Beda nyata · p &lt; 0,001</div>
+          <div class="viz">
+            <div class="bars">
+              <div class="bar-row anim"><div class="top"><span class="name">DFT / FFT</span><span class="num" data-num="78.3">0%</span></div><div class="bar dft"><div data-w="78.3"></div></div></div>
+              <div class="bar-row anim"><div class="top"><span class="name">DWT</span><span class="num" data-num="69.7">0%</span></div><div class="bar dwt"><div data-w="69.7"></div></div></div>
+              <div class="bar-row anim"><div class="top"><span class="name">Gabungan</span><span class="num" data-num="76.9">0%</span></div><div class="bar fusion"><div data-w="76.9"></div></div></div>
+            </div>
+          </div>
         </section>"""
     if key == "06_demo":
         return f"""
         <section class="scene demo" data-key="{key}">
-          <div class="demo-head">
+          <div class="txt demo-head">
             <div class="kicker">{kicker}</div>
             <h2>Web app-nya<br>sudah jadi.</h2>
           </div>
-          <div class="phone">
-            <video id="demo-video" src="{demo.name}" muted playsinline preload="auto"></video>
+          <div class="viz">
+            <div class="phone">
+              <video id="demo-video" src="{demo.name}" muted playsinline preload="auto"></video>
+            </div>
+            <div class="chip"><span class="dot"></span><div><div class="t">Prediksi DFT</div><div class="v">YES · 89,6%</div></div></div>
           </div>
-          <div class="chip"><span class="dot"></span><div><div class="t">Prediksi DFT</div><div class="v">YES · 89,6%</div></div></div>
         </section>"""
     if key == "07_penutup":
         return f"""
         <section class="scene cta" data-key="{key}">
-          <div class="kicker anim" style="margin-bottom:8px;">PENASARAN?</div>
-          <h1 class="anim">Coba<br><em>sendiri.</em></h1>
-          <div class="qr anim"><img src="qr_app.png"></div>
-          <div class="url anim">{APP_URL}</div>
-          <div class="who anim"><b>{STUDENT_NAME}</b> · {STUDENT_NRP}<br>{PROGRAM} · {INSTITUTION}</div>
+          <div class="txt">
+            <div class="kicker anim">PENASARAN?</div>
+            <h1 class="anim">Coba<br><em>sendiri.</em></h1>
+            <div class="url anim">{APP_URL}</div>
+            <div class="who anim"><b>{STUDENT_NAME}</b> · {STUDENT_NRP}<br>{PROGRAM} · {INSTITUTION}</div>
+          </div>
+          <div class="viz"><div class="qr anim"><img src="qr_app.png"></div></div>
         </section>"""
     return ""
+
+
+WIDE_CSS = """
+html, body { width: 1920px; height: 1080px; }
+.stage { width: 1920px; height: 1080px; }
+.scene {
+  padding: 96px 110px 132px;
+  display: grid; grid-template-columns: 1.02fr 0.98fr;
+  column-gap: 64px; align-content: center; align-items: center;
+}
+.scene.demo { padding: 72px 110px 120px; }
+.topbar { top: 40px; left: 110px; right: 110px; font-size: 17px; }
+.caption { left: 110px; right: 110px; bottom: 44px; font-size: 27px; min-height: 64px; }
+.caption span { padding: 6px 14px; border-radius: 10px; }
+.brand { left: 110px; right: 110px; bottom: 10px; font-size: 13px; }
+.kicker { font-size: 18px; margin-bottom: 12px; }
+h1 { font-size: 86px; }
+.sub { font-size: 23px; margin-top: 18px; }
+.txt { grid-column: 1; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; }
+.viz { grid-column: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; width: 100%; }
+
+.hook h1 { font-size: 112px; }
+.hook .viz { align-items: center; }
+.wave { height: 320px; gap: 8px; margin-bottom: 0; }
+.wave i { width: 10px; }
+.hook .small { font-size: 26px; margin-top: 20px; }
+
+.pair { margin-top: 0; width: 100%; gap: 16px; }
+.card { padding: 14px; border-radius: 20px; }
+.card img { height: 220px; }
+.card .tag { font-size: 30px; margin-top: 10px; }
+.card .note { font-size: 15px; }
+
+.ways { margin-top: 0; gap: 16px; width: 100%; }
+.way { grid-template-columns: 210px 1fr; gap: 18px; padding: 14px; border-radius: 22px; }
+.way img { width: 210px; height: 158px; }
+.way h3 { font-size: 34px; margin: 4px 0 4px; }
+.way p { font-size: 18px; }
+.way .label { font-size: 14px; }
+
+.stats { margin-top: 0; gap: 14px; width: 100%; }
+.stat { padding: 18px 20px; border-radius: 20px; }
+.stat .v { font-size: 64px; }
+.stat .k { font-size: 16px; }
+.votes { margin-top: 20px; gap: 8px; }
+.votes i { width: 15px; height: 15px; }
+
+.bars { margin-top: 0; gap: 22px; width: 100%; }
+.bar-row .name { font-size: 22px; }
+.bar-row .num { font-size: 42px; }
+.bar { height: 24px; }
+.badge { margin-top: 26px; font-size: 18px; padding: 10px 18px; }
+
+.demo-head h2 { font-size: 46px; }
+.phone { width: 540px; height: 700px; margin: 0; border-radius: 30px; border-width: 6px; }
+.chip { left: -18px; bottom: 22px; padding: 12px 16px; border-radius: 16px; gap: 10px; }
+.chip .t { font-size: 12px; }
+.chip .v { font-size: 27px; }
+.chip .dot { width: 10px; height: 10px; }
+
+.cta .txt { align-items: flex-start; text-align: left; }
+.cta h1 { font-size: 104px; }
+.qr { margin-top: 0; padding: 12px; border-radius: 20px; }
+.qr img { width: 262px; height: 262px; }
+.url { font-size: 17px; margin-top: 18px; max-width: 520px; }
+.who { font-size: 20px; margin-top: 18px; }
+"""
 
 
 def build_html(timeline: dict, demo: Path) -> Path:
@@ -609,7 +763,7 @@ def build_html(timeline: dict, demo: Path) -> Path:
     payload = json.dumps(timeline, ensure_ascii=False)
     html = f"""<!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
-<style>{CSS}</style></head>
+<style>{CSS}{WIDE_CSS if WIDE else ""}</style></head>
 <body>
 <div class="stage">
   <div class="bg"></div><div class="grid"></div>
@@ -660,7 +814,7 @@ function tick(now) {{
       }});
     }}
     if (s.key === '06_demo') {{
-      if (on && !demoPlayed) {{ demoPlayed = true; demo.currentTime = 0; demo.play().catch(() => {{}}); }}
+      if (on && !demoPlayed) {{ demoPlayed = true; demo.playbackRate = {DEMO_RATE}; demo.currentTime = 0; demo.play().catch(() => {{}}); }}
       if (!on && demoPlayed) {{ demo.pause(); }}
     }}
   }});
@@ -688,10 +842,11 @@ async def record(html_path: Path, timeline: dict) -> dict:
     wall_start = time.monotonic()
     async with async_playwright() as p:
         browser = await p.chromium.launch(args=["--autoplay-policy=no-user-gesture-required"])
+        size = {"width": 1920, "height": 1080} if WIDE else {"width": 1080, "height": 1920}
         context = await browser.new_context(
-            viewport={"width": 1080, "height": 1920},
+            viewport=size,
             record_video_dir=str(BUILD / "raw"),
-            record_video_size={"width": 1080, "height": 1920},
+            record_video_size=size,
         )
         page = await context.new_page()
         await page.goto(html_path.as_uri(), wait_until="networkidle")
@@ -715,7 +870,7 @@ def mux(raw: Path, preroll: float, audio: Path, total: float) -> None:
             "ffmpeg", "-y", "-ss", f"{max(0.0, preroll - 0.05):.3f}", "-i", str(raw),
             "-i", str(audio),
             "-t", f"{total:.3f}",
-            "-vf", "fps=30,scale=1080:1920:flags=lanczos,format=yuv420p",
+            "-vf", "fps=30,scale=1920:1080:flags=lanczos,format=yuv420p" if WIDE else "fps=30,scale=1080:1920:flags=lanczos,format=yuv420p",
             "-c:v", "libx264", "-preset", "medium", "-crf", "20",
             "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2",
             "-movflags", "+faststart", "-shortest", str(FINAL),

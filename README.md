@@ -196,7 +196,9 @@ python scripts/run_experiments.py    # sweep n_estimators
 | Laporan | [`reports/Laporan_Tugas_Matematika3_2126640012.pdf`](reports/Laporan_Tugas_Matematika3_2126640012.pdf) |
 | Poster A3 | [`reports/Poster_Tugas_Matematika3_2126640012.pdf`](reports/Poster_Tugas_Matematika3_2126640012.pdf) |
 | Video presentasi | [`reports/Video_Tugas_Matematika3_2126640012.mp4`](reports/Video_Tugas_Matematika3_2126640012.mp4) |
-| Video promosi 9:16 | [`reports/Promo_Tugas_Matematika3_2126640012.mp4`](reports/Promo_Tugas_Matematika3_2126640012.mp4) |
+| Video promosi 9:16 (70 dtk) | [`reports/Promo_Tugas_Matematika3_2126640012.mp4`](reports/Promo_Tugas_Matematika3_2126640012.mp4) |
+| Video promosi 9:16 (57 dtk) | [`reports/Promo_Tugas_Matematika3_2126640012_60s.mp4`](reports/Promo_Tugas_Matematika3_2126640012_60s.mp4) |
+| Video promosi 16:9 (70 dtk) | [`reports/Promo_Tugas_Matematika3_2126640012_16x9.mp4`](reports/Promo_Tugas_Matematika3_2126640012_16x9.mp4) |
 | Subtitle | [`reports/Video_Tugas_Matematika3_2126640012.srt`](reports/Video_Tugas_Matematika3_2126640012.srt) |
 | Aplikasi | <https://primajlpt-tugas-mtk-3-akhir.streamlit.app> |
 | Kode | <https://github.com/primajlpt/tugas-mtk-3-akhir> |
@@ -205,14 +207,23 @@ python scripts/run_experiments.py    # sweep n_estimators
 
 ## Video Promosi
 
-Selain video presentasi akademik, tersedia **video promosi vertikal 9:16 (70 detik)** untuk
-Reels/TikTok/Shorts. Bahasanya dibuat untuk audiens umum: tanpa jargon, memakai analogi
-“DFT = foto frekuensi” dan “DWT = zoom bertingkat”, lalu ditutup dengan demo aplikasi dan QR.
+Selain video presentasi akademik, tersedia video promosi untuk audiens umum: tanpa jargon,
+memakai analogi “DFT = foto frekuensi” dan “DWT = zoom bertingkat”, lalu ditutup dengan demo
+aplikasi dan QR.
 
-- Video: [`reports/Promo_Tugas_Matematika3_2126640012.mp4`](reports/Promo_Tugas_Matematika3_2126640012.mp4)
-- Subtitle: [`reports/Promo_Tugas_Matematika3_2126640012.srt`](reports/Promo_Tugas_Matematika3_2126640012.srt)
-- Thumbnail: [`reports/Promo_Tugas_Matematika3_2126640012_thumb.png`](reports/Promo_Tugas_Matematika3_2126640012_thumb.png)
-- Dibangun ulang dengan: `python scripts/build_promo.py`
+| Versi | Durasi | Berkas |
+|---|---:|---|
+| 9:16 Reels/TikTok | 70 dtk | `reports/Promo_Tugas_Matematika3_2126640012.mp4` |
+| 9:16 padat | 57 dtk | `reports/Promo_Tugas_Matematika3_2126640012_60s.mp4` |
+| 16:9 YouTube | 70 dtk | `reports/Promo_Tugas_Matematika3_2126640012_16x9.mp4` |
+
+Setiap versi punya subtitle `.srt` dan thumbnail sendiri. Bangun ulang dengan:
+
+```bash
+python scripts/build_promo.py                                  # 9:16 70 dtk
+PROMO_VARIANT=short python scripts/build_promo.py              # 9:16 57 dtk
+PROMO_VARIANT=wide  python scripts/build_promo.py              # 16:9
+```
 
 ## Batasan
 

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import os
 import shutil
 import time
 from pathlib import Path
@@ -14,6 +15,9 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "assets" / "promo"
 OUT.mkdir(parents=True, exist_ok=True)
 BASE = "http://localhost:8501"
+VARIANT = os.environ.get("PROMO_DEMO", "long")
+SUFFIX = "_short" if VARIANT == "short" else ""
+SHOW_CHART = VARIANT != "short"
 
 
 async def main() -> None:
@@ -39,7 +43,7 @@ async def main() -> None:
         await page.wait_for_timeout(2000)
         await page.screenshot(path=str(OUT / "app_vertical.png"))
 
-        (OUT / "demo_meta.json").write_text(
+        (OUT / f"demo_meta{SUFFIX}.json").write_text(
             json.dumps({"trim": round(max(0.0, time.monotonic() - started - 0.6), 3)}),
             encoding="utf-8",
         )
@@ -56,20 +60,21 @@ async def main() -> None:
         await page.wait_for_timeout(2500)
         await page.screenshot(path=str(OUT / "app_vertical_result.png"))
 
-        # Signal analysis tab.
-        tab = page.get_by_role("tab", name="Analisis sinyal")
-        if await tab.count():
-            await tab.first.click()
-            await page.wait_for_timeout(2500)
-            await page.mouse.wheel(0, 620)
-            await page.wait_for_timeout(3500)
+        # Optional signal-analysis tab for the long cut.
+        if SHOW_CHART:
+            tab = page.get_by_role("tab", name="Analisis sinyal")
+            if await tab.count():
+                await tab.first.click()
+                await page.wait_for_timeout(2500)
+                await page.mouse.wheel(0, 620)
+                await page.wait_for_timeout(3500)
 
         video = page.video
         await context.close()
         await browser.close()
 
         raw = await video.path()
-        target = OUT / "demo_vertical.webm"
+        target = OUT / f"demo_vertical{SUFFIX}.webm"
         shutil.copyfile(raw, target)
         print(f"[promo-demo] -> {target}")
 

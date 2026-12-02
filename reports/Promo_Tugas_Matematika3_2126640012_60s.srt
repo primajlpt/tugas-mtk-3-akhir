@@ -1,0 +1,87 @@
+1
+00:00:00,150 --> 00:00:02,716
+Coba tebak. Satu detik suara,
+
+2
+00:00:02,716 --> 00:00:06,167
+dan komputer bisa tahu kamu bilang apa.
+
+3
+00:00:06,167 --> 00:00:07,494
+Gimana caranya?
+
+4
+00:00:07,894 --> 00:00:10,739
+Masalahnya, banyak kata yang mirip.
+
+5
+00:00:10,739 --> 00:00:13,097
+Left dan right bedanya tipis.
+
+6
+00:00:13,097 --> 00:00:15,454
+Telinga kita aja bisa ketipu.
+
+7
+00:00:15,854 --> 00:00:18,201
+Suara dilihat dengan dua cara.
+
+8
+00:00:18,201 --> 00:00:20,469
+DFT itu kayak foto frekuensi.
+
+9
+00:00:20,469 --> 00:00:22,346
+DWT itu zoom bertingkat,
+
+10
+00:00:22,346 --> 00:00:24,302
+dari kasar sampai detail.
+
+11
+00:00:24,702 --> 00:00:27,705
+Sepuluh kata, dua puluh lima ribu contoh,
+
+12
+00:00:27,705 --> 00:00:29,755
+dilatih pakai Random Forest.
+
+13
+00:00:29,755 --> 00:00:31,806
+Seratus pohon voting bareng.
+
+14
+00:00:32,206 --> 00:00:32,986
+Hasilnya,
+
+15
+00:00:32,986 --> 00:00:36,368
+DFT dapat tujuh puluh delapan koma tiga
+
+16
+00:00:36,368 --> 00:00:39,837
+persen. DWT tujuh puluh. DFT lebih jeli,
+
+17
+00:00:39,837 --> 00:00:41,398
+dan bedanya nyata.
+
+18
+00:00:41,798 --> 00:00:45,072
+Aku bikin web app-nya. Tinggal pilih audio,
+
+19
+00:00:45,072 --> 00:00:46,213
+dan lihat, YES,
+
+20
+00:00:46,213 --> 00:00:48,878
+hampir sembilan puluh persen yakin.
+
+21
+00:00:49,278 --> 00:00:52,923
+Penasaran? Coba sendiri di link deskripsi.
+
+22
+00:00:52,923 --> 00:00:56,742
+Prima Aldrin Hasan, Teknik Elektronika PENS.
