@@ -158,7 +158,7 @@ def build_html() -> str:
   .footer .id b {{ color: #0b1f33; }}
   .qr {{ display: flex; align-items: center; gap: 3mm; }}
   .qr img {{ width: 22mm; height: 22mm; border: 0.3mm solid #dbe5ef; border-radius: 2mm; padding: 0.8mm; background: white; }}
-  .qr .txt {{ font-size: 7.2pt; color: #4a5d70; max-width: 52mm; word-break: break-all; }}
+  .qr .txt {{ font-size: 7pt; color: #4a5d70; max-width: 52mm; overflow-wrap: anywhere; }}
   .qr .txt b {{ display: block; color: #0b1f33; font-size: 8pt; margin-bottom: 0.5mm; }}
 </style>
 </head>

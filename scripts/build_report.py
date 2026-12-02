@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -1004,19 +1005,22 @@ def build_appendix(doc: Document) -> None:
         ],
     )
     doc.add_heading("Lampiran C  Tautan", level=2)
+    repo_url = os.environ.get("REPO_URL", "https://github.com/USERNAME/tugas-mtk-3-akhir")
+    app_url = os.environ.get("APP_URL", "https://USERNAME-tugas-mtk-3-akhir.streamlit.app")
+    video_url = os.environ.get("VIDEO_URL", "https://youtu.be/VIDEO_ID")
     table(
         doc,
         ["Item", "Tautan"],
         [
-            ["Poster", "https://github.com/USERNAME/tugas-mtk-3-akhir/blob/main/reports/poster.pdf"],
-            ["Video", "https://youtu.be/VIDEO_ID"],
-            ["Laporan", "https://github.com/USERNAME/tugas-mtk-3-akhir/blob/main/reports/laporan.pdf"],
-            ["Aplikasi", "https://USERNAME-tugas-mtk-3-akhir.streamlit.app"],
-            ["Kode", "https://github.com/USERNAME/tugas-mtk-3-akhir"],
+            ["Poster", f"{repo_url}/blob/main/reports/Poster_Tugas_Matematika3_2126640012.pdf"],
+            ["Video", video_url],
+            ["Laporan", f"{repo_url}/blob/main/reports/Laporan_Tugas_Matematika3_2126640012.pdf"],
+            ["Aplikasi", app_url],
+            ["Kode", repo_url],
         ],
         widths=[3.5, 12.0],
     )
-    para(doc, "Catatan: tautan pada Lampiran C diperbarui setelah proses publikasi selesai.", italic=True, size=9.5)
+    para(doc, "Tautan di atas diperbarui mengikuti lokasi publikasi final.", italic=True, size=9.5)
 
 
 def add_footer(doc: Document) -> None:
