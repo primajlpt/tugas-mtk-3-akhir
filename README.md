@@ -120,7 +120,7 @@ Dashboard Streamlit memiliki enam halaman:
 | **Riwayat** | Riwayat prediksi tersimpan + ekspor CSV |
 | **Metodologi** | Rumus DFT, DWT, Random Forest, dan batasan penelitian |
 
-**Aplikasi:** <https://USERNAME-tugas-mtk-3-akhir.streamlit.app>
+**Aplikasi:** <https://primajlpt-tugas-mtk-3-akhir.streamlit.app>
 
 ---
 
@@ -197,8 +197,8 @@ python scripts/run_experiments.py    # sweep n_estimators
 | Poster A3 | [`reports/Poster_Tugas_Matematika3_2126640012.pdf`](reports/Poster_Tugas_Matematika3_2126640012.pdf) |
 | Video presentasi | [`reports/Video_Tugas_Matematika3_2126640012.mp4`](reports/Video_Tugas_Matematika3_2126640012.mp4) |
 | Subtitle | [`reports/Video_Tugas_Matematika3_2126640012.srt`](reports/Video_Tugas_Matematika3_2126640012.srt) |
-| Aplikasi | <https://USERNAME-tugas-mtk-3-akhir.streamlit.app> |
-| Kode | <https://github.com/USERNAME/tugas-mtk-3-akhir> |
+| Aplikasi | <https://primajlpt-tugas-mtk-3-akhir.streamlit.app> |
+| Kode | <https://github.com/primajlpt/tugas-mtk-3-akhir> |
 
 ---
 

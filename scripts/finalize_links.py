@@ -48,6 +48,15 @@ for script in ("scripts/build_poster.py", "scripts/build_report.py"):
     print(f"[build] {script}")
     subprocess.run([sys.executable, str(ROOT / script)], check=True, env=env)
 
+# Convert the DOCX report to PDF with the same links baked in.
+docx = ROOT / "reports" / "Laporan_Tugas_Matematika3_2126640012.docx"
+print("[build] DOCX -> PDF")
+subprocess.run(
+    ["soffice", "--headless", "--convert-to", "pdf", "--outdir", str(docx.parent), str(docx)],
+    check=True,
+    capture_output=True,
+)
+
 print("[done]")
 print(f"  repo : {REPO_URL}")
 print(f"  app  : {APP_URL}")

@@ -980,11 +980,18 @@ def build_appendix(doc: Document) -> None:
 │   ├── run_experiments.py
 │   ├── make_demo_samples.py
 │   ├── capture_screenshots.py
-│   └── build_report.py
-├── artifacts/                 # model, metrik, figur
+│   ├── build_report.py
+│   ├── build_poster.py
+│   ├── build_video.py
+│   ├── record_demo.py
+│   └── finalize_links.py
+├── artifacts/                 # model, metrik, figur, demo
 ├── data/processed/            # manifest & fitur .npz
-├── reports/                   # laporan DOCX/PDF
-└── requirements.txt"""
+├── assets/                    # screenshot & aset video
+├── reports/                   # laporan, poster, video
+├── requirements.txt
+├── packages.txt               # dependensi sistem (Streamlit Cloud)
+└── runtime.txt                # versi Python"""
     p = doc.add_paragraph()
     run = p.add_run(tree)
     run.font.name = "Consolas"
@@ -1004,6 +1011,7 @@ def build_appendix(doc: Document) -> None:
             "Jalankan `streamlit run app.py`.",
         ],
     )
+    doc.add_page_break()
     doc.add_heading("Lampiran C  Tautan", level=2)
     repo_url = os.environ.get("REPO_URL", "https://github.com/USERNAME/tugas-mtk-3-akhir")
     app_url = os.environ.get("APP_URL", "https://USERNAME-tugas-mtk-3-akhir.streamlit.app")
