@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Dataset (large, downloaded separately)
+data/raw/
+data/processed/features_*.npz
+
+# Build intermediates
+assets/video/build/
+assets/video/raw/
+reports/poster.html
+*.log
+nohup.out
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+# Streamlit secrets
+.streamlit/secrets.toml
+
+# Private course spreadsheet
+Proyek Matematika3 D4 Teknik Elektronika.xlsx

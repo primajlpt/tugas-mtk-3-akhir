@@ -1,0 +1,62 @@
+{
+  "yes": {
+    "file": "yes.wav",
+    "source": "yes/022cd682_nohash_0.wav",
+    "true_label": "yes",
+    "speaker": "022cd682"
+  },
+  "no": {
+    "file": "no.wav",
+    "source": "no/03401e93_nohash_0.wav",
+    "true_label": "no",
+    "speaker": "03401e93"
+  },
+  "up": {
+    "file": "up.wav",
+    "source": "up/03401e93_nohash_0.wav",
+    "true_label": "up",
+    "speaker": "03401e93"
+  },
+  "down": {
+    "file": "down.wav",
+    "source": "down/022cd682_nohash_0.wav",
+    "true_label": "down",
+    "speaker": "022cd682"
+  },
+  "left": {
+    "file": "left.wav",
+    "source": "left/022cd682_nohash_0.wav",
+    "true_label": "left",
+    "speaker": "022cd682"
+  },
+  "right": {
+    "file": "right.wav",
+    "source": "right/03401e93_nohash_0.wav",
+    "true_label": "right",
+    "speaker": "03401e93"
+  },
+  "on": {
+    "file": "on.wav",
+    "source": "on/022cd682_nohash_0.wav",
+    "true_label": "on",
+    "speaker": "022cd682"
+  },
+  "off": {
+    "file": "off.wav",
+    "source": "off/03401e93_nohash_0.wav",
+    "true_label": "off",
+    "speaker": "03401e93"
+  },
+  "stop": {
+    "file": "stop.wav",
+    "source": "stop/022cd682_nohash_0.wav",
+    "true_label": "stop",
+    "speaker": "022cd682"
+  },
+  "go": {
+    "file": "go.wav",
+    "source": "go/022cd682_nohash_0.wav",
+    "true_label": "go",
+    "speaker": "022cd682"
+  }
+}

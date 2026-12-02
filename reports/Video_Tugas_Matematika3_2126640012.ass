@@ -1,0 +1,150 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Liberation Sans,34,&H00FFFFFF,&H000000FF,&H55331F0B,&H00000000,0,0,0,0,100,100,0,0,3,12,0,2,120,120,30,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.10,0:00:02.77,Default,,0,0,0,,Assalamualaikum, halo.
+Dialogue: 0,0:00:02.78,0:00:06.16,Default,,0,0,0,,Saya Prima Aldrin Hasan, NRP 2126640012,
+Dialogue: 0,0:00:06.16,0:00:08.87,Default,,0,0,0,,mahasiswa D4 Teknik Elektronika,
+Dialogue: 0,0:00:08.87,0:00:12.18,Default,,0,0,0,,Politeknik Elektronika Negeri Surabaya.
+Dialogue: 0,0:00:12.18,0:00:15.60,Default,,0,0,0,,Video ini mempresentasikan tugas Matematika 3 dengan judul
+Dialogue: 0,0:00:15.60,0:00:18.74,Default,,0,0,0,,Perbandingan DFT dan DWT pada Pengenalan Kata Pendek,
+Dialogue: 0,0:00:18.74,0:00:20.98,Default,,0,0,0,,menggunakan klasifikasi Random Forest.
+Dialogue: 0,0:00:21.70,0:00:25.12,Default,,0,0,0,,Pengenalan kata pendek adalah tugas dasar dalam pengolahan
+Dialogue: 0,0:00:25.12,0:00:25.89,Default,,0,0,0,,sinyal wicara.
+Dialogue: 0,0:00:25.90,0:00:29.11,Default,,0,0,0,,Kita ingin memetakan potongan audio berdurasi satu detik ke
+Dialogue: 0,0:00:29.11,0:00:31.13,Default,,0,0,0,,salah satu kata yang sudah diketahui.
+Dialogue: 0,0:00:31.13,0:00:34.13,Default,,0,0,0,,Tantangannya, banyak kata terdengar mirip,
+Dialogue: 0,0:00:34.13,0:00:37.05,Default,,0,0,0,,misalnya left dan right, atau on dan off.
+Dialogue: 0,0:00:37.05,0:00:41.24,Default,,0,0,0,,DFT dan DWT adalah dua transformasi yang sama-sama diajarkan di
+Dialogue: 0,0:00:41.24,0:00:43.96,Default,,0,0,0,,Matematika 3, tetapi karakternya berbeda.
+Dialogue: 0,0:00:43.96,0:00:46.21,Default,,0,0,0,,DFT melihat distribusi frekuensi,
+Dialogue: 0,0:00:46.21,0:00:49.76,Default,,0,0,0,,sedangkan DWT melihat sinyal pada beberapa resolusi.
+Dialogue: 0,0:00:49.76,0:00:53.48,Default,,0,0,0,,Pertanyaannya, mana yang lebih cocok untuk kata pendek?
+Dialogue: 0,0:00:53.48,0:00:57.59,Default,,0,0,0,,Untuk menjawabnya, kedua metode dibandingkan dengan dataset,
+Dialogue: 0,0:00:57.59,0:01:00.73,Default,,0,0,0,,preprocessing, split, dan klasifier yang sama.
+Dialogue: 0,0:01:01.44,0:01:05.22,Default,,0,0,0,,Dataset yang digunakan adalah Speech Commands versi nol koma nol
+Dialogue: 0,0:01:05.22,0:01:06.10,Default,,0,0,0,,dua dari Google.
+Dialogue: 0,0:01:06.11,0:01:13.00,Default,,0,0,0,,Kita memilih sepuluh kata: yes, no, up, down, left, right, on,
+Dialogue: 0,0:01:13.00,0:01:15.00,Default,,0,0,0,,off, stop, dan go.
+Dialogue: 0,0:01:15.00,0:01:18.16,Default,,0,0,0,,Total ada tiga puluh satu ribu sembilan ratus sembilan puluh dua
+Dialogue: 0,0:01:18.16,0:01:21.06,Default,,0,0,0,,klip dari dua ribu empat ratus delapan puluh dua pembicara.
+Dialogue: 0,0:01:21.06,0:01:24.02,Default,,0,0,0,,Split mengikuti daftar resmi validation dan testing,
+Dialogue: 0,0:01:24.02,0:01:27.44,Default,,0,0,0,,sehingga pembicara pada data uji tidak muncul di data latih.
+Dialogue: 0,0:01:27.44,0:01:28.52,Default,,0,0,0,,Untuk efisiensi,
+Dialogue: 0,0:01:28.52,0:01:32.10,Default,,0,0,0,,setiap kelas dibatasi dua ribu lima ratus klip latih,
+Dialogue: 0,0:01:32.10,0:01:34.87,Default,,0,0,0,,tiga ratus validasi, dan empat ratus uji.
+Dialogue: 0,0:01:35.59,0:01:36.97,Default,,0,0,0,,Sebelum diekstraksi,
+Dialogue: 0,0:01:36.97,0:01:40.07,Default,,0,0,0,,setiap audio melewati preprocessing yang sama.
+Dialogue: 0,0:01:40.08,0:01:43.74,Default,,0,0,0,,Sinyal di-resample ke enam belas kilohertz dan diubah menjadi
+Dialogue: 0,0:01:43.74,0:01:44.04,Default,,0,0,0,,mono.
+Dialogue: 0,0:01:44.04,0:01:47.67,Default,,0,0,0,,Silence di awal dan akhir dipotong, amplitudo dinormalisasi,
+Dialogue: 0,0:01:47.67,0:01:51.13,Default,,0,0,0,,lalu sinyal dipad atau dipotong menjadi tepat satu detik.
+Dialogue: 0,0:01:51.13,0:01:54.73,Default,,0,0,0,,Konsistensi ini penting karena DFT dan DWT sangat sensitif
+Dialogue: 0,0:01:54.73,0:01:56.78,Default,,0,0,0,,terhadap durasi dan level sinyal.
+Dialogue: 0,0:01:56.78,0:01:57.64,Default,,0,0,0,,Dengan begitu,
+Dialogue: 0,0:01:57.64,0:02:01.52,Default,,0,0,0,,perbedaan performa benar-benar berasal dari representasi fitur,
+Dialogue: 0,0:02:01.52,0:02:03.68,Default,,0,0,0,,bukan dari perbedaan preprocessing.
+Dialogue: 0,0:02:04.39,0:02:08.09,Default,,0,0,0,,DFT mengubah sinyal waktu menjadi koefisien frekuensi.
+Dialogue: 0,0:02:08.10,0:02:12.29,Default,,0,0,0,,Implementasi FFT mempercepat perhitungan dari kuadratik menjadi
+Dialogue: 0,0:02:12.29,0:02:12.82,Default,,0,0,0,,n log n.
+Dialogue: 0,0:02:12.82,0:02:13.53,Default,,0,0,0,,Sebelum DFT,
+Dialogue: 0,0:02:13.53,0:02:17.05,Default,,0,0,0,,sinyal dibingkai dua puluh lima milidetik dengan hop sepuluh
+Dialogue: 0,0:02:17.05,0:02:18.99,Default,,0,0,0,,milidetik dan diberi window Hann.
+Dialogue: 0,0:02:18.99,0:02:22.27,Default,,0,0,0,,Spektrum kemudian diproyeksikan ke empat puluh pita mel yang
+Dialogue: 0,0:02:22.27,0:02:25.28,Default,,0,0,0,,meniru persepsi pendengaran, lalu diambil logaritmanya.
+Dialogue: 0,0:02:25.28,0:02:27.35,Default,,0,0,0,,Agar informasi waktu tidak hilang,
+Dialogue: 0,0:02:27.35,0:02:30.08,Default,,0,0,0,,log-mel di-pooling menjadi enam belas segmen.
+Dialogue: 0,0:02:30.08,0:02:33.43,Default,,0,0,0,,Ditambah rata-rata dan simpangan baku tiap pita serta tujuh
+Dialogue: 0,0:02:33.43,0:02:34.57,Default,,0,0,0,,deskriptor spektral,
+Dialogue: 0,0:02:34.57,0:02:37.52,Default,,0,0,0,,totalnya ada tujuh ratus tiga puluh empat fitur DFT.
+Dialogue: 0,0:02:38.22,0:02:42.18,Default,,0,0,0,,DWT mendekomposisi sinyal menjadi aproksimasi dan detail pada
+Dialogue: 0,0:02:42.18,0:02:43.09,Default,,0,0,0,,beberapa level.
+Dialogue: 0,0:02:43.10,0:02:46.41,Default,,0,0,0,,Setiap level memakai filter low-pass dan high-pass,
+Dialogue: 0,0:02:46.41,0:02:48.03,Default,,0,0,0,,lalu downsampling by two.
+Dialogue: 0,0:02:48.03,0:02:51.79,Default,,0,0,0,,Kita menggunakan wavelet Daubechies empat dengan level enam.
+Dialogue: 0,0:02:51.79,0:02:56.14,Default,,0,0,0,,Setiap subband diringkas menjadi delapan statistik: energi,
+Dialogue: 0,0:02:56.14,0:02:59.82,Default,,0,0,0,,energi relatif, simpangan baku, rata-rata absolut,
+Dialogue: 0,0:02:59.82,0:03:03.35,Default,,0,0,0,,nilai maksimum, entropi, kurtosis, dan skewness.
+Dialogue: 0,0:03:03.35,0:03:06.84,Default,,0,0,0,,Kita juga menambahkan energi relatif per delapan segmen waktu
+Dialogue: 0,0:03:06.84,0:03:08.56,Default,,0,0,0,,untuk menangkap dinamika kata.
+Dialogue: 0,0:03:08.56,0:03:11.03,Default,,0,0,0,,Total fitur DWT jauh lebih ringkas,
+Dialogue: 0,0:03:11.03,0:03:13.15,Default,,0,0,0,,yaitu seratus dua belas fitur.
+Dialogue: 0,0:03:13.86,0:03:17.70,Default,,0,0,0,,Kedua representasi dilatih dengan Random Forest yang identik.
+Dialogue: 0,0:03:17.71,0:03:21.07,Default,,0,0,0,,Random Forest membangun seratus pohon keputusan pada bootstrap
+Dialogue: 0,0:03:21.07,0:03:22.64,Default,,0,0,0,,sample dan subset fitur acak,
+Dialogue: 0,0:03:22.64,0:03:25.46,Default,,0,0,0,,lalu menggabungkan prediksi melalui majority voting.
+Dialogue: 0,0:03:25.46,0:03:28.74,Default,,0,0,0,,Kita membatasi kedalaman pohon menjadi enam belas dan minimal
+Dialogue: 0,0:03:28.74,0:03:31.71,Default,,0,0,0,,dua sampel per daun agar ukuran model tetap wajar untuk
+Dialogue: 0,0:03:31.71,0:03:32.25,Default,,0,0,0,,dashboard.
+Dialogue: 0,0:03:32.25,0:03:35.61,Default,,0,0,0,,Kelas yang sedikit lebih jarang ditangani dengan balanced
+Dialogue: 0,0:03:35.61,0:03:36.20,Default,,0,0,0,,subsample.
+Dialogue: 0,0:03:36.20,0:03:37.60,Default,,0,0,0,,Dengan konfigurasi ini,
+Dialogue: 0,0:03:37.60,0:03:40.22,Default,,0,0,0,,model DFT hanya sekitar dua puluh megabita,
+Dialogue: 0,0:03:40.22,0:03:43.93,Default,,0,0,0,,sehingga aman dijalankan pada hosting dengan memori terbatas.
+Dialogue: 0,0:03:44.63,0:03:47.82,Default,,0,0,0,,Hasil pada test set menunjukkan DFT unggul.
+Dialogue: 0,0:03:47.84,0:03:51.53,Default,,0,0,0,,DFT mencapai akurasi tujuh puluh delapan koma dua delapan persen
+Dialogue: 0,0:03:51.53,0:03:54.13,Default,,0,0,0,,dengan macro F1 nol koma tujuh delapan empat.
+Dialogue: 0,0:03:54.13,0:03:57.50,Default,,0,0,0,,DWT mencapai enam puluh sembilan koma enam sembilan persen
+Dialogue: 0,0:03:57.50,0:04:00.12,Default,,0,0,0,,dengan macro F1 nol koma enam sembilan tujuh.
+Dialogue: 0,0:04:00.12,0:04:03.64,Default,,0,0,0,,Fusion DFT dan DWT mencapai tujuh puluh enam koma delapan
+Dialogue: 0,0:04:03.64,0:04:06.67,Default,,0,0,0,,delapan persen, tetapi tidak melampaui DFT murni.
+Dialogue: 0,0:04:06.67,0:04:07.21,Default,,0,0,0,,Artinya,
+Dialogue: 0,0:04:07.21,0:04:11.22,Default,,0,0,0,,menambah representasi tidak otomatis meningkatkan performa.
+Dialogue: 0,0:04:11.22,0:04:13.76,Default,,0,0,0,,Fusion justru menambah dimensi dan redundansi,
+Dialogue: 0,0:04:13.76,0:04:17.08,Default,,0,0,0,,sehingga pohon keputusan memiliki lebih banyak pilihan split
+Dialogue: 0,0:04:17.08,0:04:18.35,Default,,0,0,0,,yang kurang informatif.
+Dialogue: 0,0:04:19.07,0:04:22.26,Default,,0,0,0,,Confusion matrix memperlihatkan pola kesalahan yang tidak
+Dialogue: 0,0:04:22.26,0:04:23.88,Default,,0,0,0,,terlihat dari akurasi agregat.
+Dialogue: 0,0:04:23.90,0:04:26.68,Default,,0,0,0,,Pada DFT, kelas yes dan stop sangat baik,
+Dialogue: 0,0:04:26.68,0:04:29.54,Default,,0,0,0,,sedangkan no dan go lebih sering tertukar.
+Dialogue: 0,0:04:29.54,0:04:31.51,Default,,0,0,0,,DWT juga menunjukkan pola serupa,
+Dialogue: 0,0:04:31.51,0:04:35.28,Default,,0,0,0,,tetapi dengan lebih banyak kesalahan pada kelas left dan right.
+Dialogue: 0,0:04:35.28,0:04:39.21,Default,,0,0,0,,Grafik F1 per kelas menegaskan bahwa DFT konsisten lebih tinggi
+Dialogue: 0,0:04:39.21,0:04:40.59,Default,,0,0,0,,di hampir semua kelas.
+Dialogue: 0,0:04:40.59,0:04:44.12,Default,,0,0,0,,Selisih terbesar ada pada kata-kata yang membutuhkan detail
+Dialogue: 0,0:04:44.12,0:04:45.01,Default,,0,0,0,,spektral halus.
+Dialogue: 0,0:04:45.01,0:04:48.94,Default,,0,0,0,,Ini masuk akal karena DFT mempertahankan resolusi frekuensi yang
+Dialogue: 0,0:04:48.94,0:04:49.62,Default,,0,0,0,,lebih kaya.
+Dialogue: 0,0:04:50.29,0:04:53.85,Default,,0,0,0,,Feature importance menunjukkan fitur DFT yang paling berpengaruh
+Dialogue: 0,0:04:53.85,0:04:57.07,Default,,0,0,0,,berasal dari segmen awal dan tengah, serta pita mel rendah.
+Dialogue: 0,0:04:57.08,0:04:57.70,Default,,0,0,0,,Pada DWT,
+Dialogue: 0,0:04:57.70,0:05:01.34,Default,,0,0,0,,energi subband detail level menengah dan segmen awal
+Dialogue: 0,0:05:01.34,0:05:02.18,Default,,0,0,0,,mendominasi.
+Dialogue: 0,0:05:02.18,0:05:06.33,Default,,0,0,0,,Untuk menguji apakah keunggulan DFT signifikan,
+Dialogue: 0,0:05:06.33,0:05:08.54,Default,,0,0,0,,kita memakai uji McNemar.
+Dialogue: 0,0:05:08.54,0:05:11.49,Default,,0,0,0,,Diperoleh b sama dengan lima ratus tujuh puluh empat,
+Dialogue: 0,0:05:11.49,0:05:14.83,Default,,0,0,0,,yaitu kasus yang benar menurut DFT tetapi salah menurut DWT,
+Dialogue: 0,0:05:14.83,0:05:17.28,Default,,0,0,0,,dan c sama dengan dua ratus tiga puluh satu.
+Dialogue: 0,0:05:17.28,0:05:20.47,Default,,0,0,0,,Nilai chi-square seratus empat puluh lima koma tiga dengan
+Dialogue: 0,0:05:20.47,0:05:22.89,Default,,0,0,0,,p-value jauh di bawah nol koma nol nol satu.
+Dialogue: 0,0:05:22.89,0:05:26.75,Default,,0,0,0,,Jadi perbedaannya signifikan pada alpha nol koma nol lima.
+Dialogue: 0,0:05:27.44,0:05:30.00,Default,,0,0,0,,Berikut demonstrasi dashboard.
+Dialogue: 0,0:05:30.01,0:05:31.24,Default,,0,0,0,,Di halaman Prediksi,
+Dialogue: 0,0:05:31.24,0:05:35.20,Default,,0,0,0,,kita bisa mengunggah file WAV atau memilih contoh dari test set.
+Dialogue: 0,0:05:35.20,0:05:39.34,Default,,0,0,0,,Setelah audio dipilih, aplikasi menampilkan waveform,
+Dialogue: 0,0:05:39.34,0:05:43.25,Default,,0,0,0,,spektrogram, spektrum DFT, dan energi subband DWT.
+Dialogue: 0,0:05:43.25,0:05:45.82,Default,,0,0,0,,Ketiga model dijalankan sekaligus,
+Dialogue: 0,0:05:45.82,0:05:50.36,Default,,0,0,0,,dan kita bisa membandingkan prediksi DFT, DWT, serta fusion.
+Dialogue: 0,0:05:50.36,0:05:55.34,Default,,0,0,0,,Di halaman Perbandingan tersedia tabel metrik, confusion matrix,
+Dialogue: 0,0:05:55.34,0:05:59.71,Default,,0,0,0,,F1 per kelas, feature importance, dan hasil uji McNemar.
+Dialogue: 0,0:05:59.71,0:06:03.82,Default,,0,0,0,,Dashboard juga menyediakan halaman Eksperimen, Riwayat,
+Dialogue: 0,0:06:03.82,0:06:04.95,Default,,0,0,0,,dan Metodologi.
+Dialogue: 0,0:06:05.70,0:06:08.82,Default,,0,0,0,,Kesimpulannya, untuk sepuluh kata pada Speech Commands,
+Dialogue: 0,0:06:08.82,0:06:12.29,Default,,0,0,0,,DFT atau FFT memberikan performa terbaik dengan akurasi tujuh
+Dialogue: 0,0:06:12.29,0:06:14.40,Default,,0,0,0,,puluh delapan koma dua delapan persen.
+Dialogue: 0,0:06:14.40,0:06:17.42,Default,,0,0,0,,DWT lebih ringkas dengan seratus dua belas fitur,
+Dialogue: 0,0:06:17.42,0:06:19.32,Default,,0,0,0,,tetapi akurasinya lebih rendah.
+Dialogue: 0,0:06:19.32,0:06:24.42,Default,,0,0,0,,Uji McNemar mengonfirmasi perbedaan tersebut signifikan.
+Dialogue: 0,0:06:24.42,0:06:27.09,Default,,0,0,0,,Saran pengembangan adalah menambah kosakata,
+Dialogue: 0,0:06:27.09,0:06:28.97,Default,,0,0,0,,mencoba wavelet dan level lain,
+Dialogue: 0,0:06:28.97,0:06:31.46,Default,,0,0,0,,serta menguji audio mikrofon dunia nyata.
+Dialogue: 0,0:06:31.46,0:06:34.87,Default,,0,0,0,,Terima kasih, semoga video ini bermanfaat.

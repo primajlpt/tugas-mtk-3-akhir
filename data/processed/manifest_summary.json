@@ -1,0 +1,73 @@
+{
+  "total": 31992,
+  "splits": {
+    "train": 25000,
+    "validation": 3000,
+    "test": 3992
+  },
+  "speakers": 2482,
+  "counts": {
+    "yes": {
+      "test": 400,
+      "train": 2500,
+      "validation": 300
+    },
+    "no": {
+      "test": 400,
+      "train": 2500,
+      "validation": 300
+    },
+    "up": {
+      "test": 400,
+      "train": 2500,
+      "validation": 300
+    },
+    "down": {
+      "test": 400,
+      "train": 2500,
+      "validation": 300
+    },
+    "left": {
+      "test": 400,
+      "train": 2500,
+      "validation": 300
+    },
+    "right": {
+      "test": 396,
+      "train": 2500,
+      "validation": 300
+    },
+    "on": {
+      "test": 396,
+      "train": 2500,
+      "validation": 300
+    },
+    "off": {
+      "test": 400,
+      "train": 2500,
+      "validation": 300
+    },
+    "stop": {
+      "test": 400,
+      "train": 2500,
+      "validation": 300
+    },
+    "go": {
+      "test": 400,
+      "train": 2500,
+      "validation": 300
+    }
+  },
+  "classes": [
+    "yes",
+    "no",
+    "up",
+    "down",
+    "left",
+    "right",
+    "on",
+    "off",
+    "stop",
+    "go"
+  ]
+}

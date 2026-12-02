@@ -1,0 +1,12 @@
+streamlit==1.68.0
+scikit-learn==1.9.1
+librosa==1.0.1
+numpy==2.5.5
+scipy==1.18.1
+PyWavelets==1.8.0
+joblib==1.6.0
+plotly==7.2.0
+pandas==3.1.2
+matplotlib==3.11.2
+soundfile==0.14.0
+Pillow==13.0.0
