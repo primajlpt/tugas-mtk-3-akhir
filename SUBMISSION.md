@@ -6,7 +6,7 @@ Isi field Google Form dengan nilai berikut.
 |---|---|
 | **Judul** | Perbandingan DFT dan DWT pada Pengenalan Kata Pendek |
 | **Link Poster** | `https://github.com/primajlpt/tugas-mtk-3-akhir/blob/main/reports/Poster_Tugas_Matematika3_2126640012.pdf` |
-| **Link Video** | `https://github.com/primajlpt/tugas-mtk-3-akhir/raw/main/reports/Video_Tugas_Matematika3_2126640012.mp4` |
+| **Link Video** | `https://raw.githubusercontent.com/primajlpt/tugas-mtk-3-akhir/main/reports/Video_Tugas_Matematika3_2126640012.mp4` |
 | **Link Laporan** | `https://github.com/primajlpt/tugas-mtk-3-akhir/blob/main/reports/Laporan_Tugas_Matematika3_2126640012.pdf` |
 | **Link Aplikasi/Sistem** | `https://primajlpt-tugas-mtk-3-akhir.streamlit.app` |
 | **Link Kode** | `https://github.com/primajlpt/tugas-mtk-3-akhir` |
