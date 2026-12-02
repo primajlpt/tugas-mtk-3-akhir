@@ -26,3 +26,11 @@ nohup.out
 
 # Private course spreadsheet
 Proyek Matematika3 D4 Teknik Elektronika.xlsx
+
+# Promo build intermediates
+assets/promo/build/
+assets/promo/raw/
+assets/promo/demo_vertical.webm
+assets/promo/demo_promo.mp4
+assets/promo/master.wav
+assets/promo/promo.html

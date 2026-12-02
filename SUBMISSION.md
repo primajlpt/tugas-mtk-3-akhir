@@ -28,6 +28,7 @@ Isi field Google Form dengan nilai berikut.
 | Poster | `reports/Poster_Tugas_Matematika3_2126640012.pdf` |
 | Video | `reports/Video_Tugas_Matematika3_2126640012.mp4` |
 | Subtitle | `reports/Video_Tugas_Matematika3_2126640012.srt` |
+| Video promosi 9:16 | `reports/Promo_Tugas_Matematika3_2126640012.mp4` |
 
 ## Catatan
 
