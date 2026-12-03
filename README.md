@@ -199,6 +199,7 @@ python scripts/run_experiments.py    # sweep n_estimators
 | Video promosi 9:16 (70 dtk) | [`reports/Promo_Tugas_Matematika3_2126640012.mp4`](reports/Promo_Tugas_Matematika3_2126640012.mp4) |
 | Video promosi 9:16 (57 dtk) | [`reports/Promo_Tugas_Matematika3_2126640012_60s.mp4`](reports/Promo_Tugas_Matematika3_2126640012_60s.mp4) |
 | Video promosi 16:9 (70 dtk) | [`reports/Promo_Tugas_Matematika3_2126640012_16x9.mp4`](reports/Promo_Tugas_Matematika3_2126640012_16x9.mp4) |
+| **Shorts + voice-over (56 dtk)** | [`reports/Promo_Tugas_Matematika3_2126640012_vo.mp4`](reports/Promo_Tugas_Matematika3_2126640012_vo.mp4) |
 | Subtitle | [`reports/Video_Tugas_Matematika3_2126640012.srt`](reports/Video_Tugas_Matematika3_2126640012.srt) |
 | Aplikasi | <https://primajlpt-tugas-mtk-3-akhir.streamlit.app> |
 | Kode | <https://github.com/primajlpt/tugas-mtk-3-akhir> |
@@ -216,6 +217,7 @@ aplikasi dan QR.
 | 9:16 Reels/TikTok | 70 dtk | `reports/Promo_Tugas_Matematika3_2126640012.mp4` |
 | 9:16 padat | 57 dtk | `reports/Promo_Tugas_Matematika3_2126640012_60s.mp4` |
 | 16:9 YouTube | 70 dtk | `reports/Promo_Tugas_Matematika3_2126640012_16x9.mp4` |
+| 9:16 voice-over sendiri + SFX | 56 dtk | `reports/Promo_Tugas_Matematika3_2126640012_vo.mp4` |
 
 Setiap versi punya subtitle `.srt` dan thumbnail sendiri. Bangun ulang dengan:
 

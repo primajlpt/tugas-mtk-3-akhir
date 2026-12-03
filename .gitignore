@@ -38,3 +38,9 @@ assets/promo/promo.html
 assets/promo/demo_vertical_short.webm
 assets/promo/demo_promo_short.mp4
 assets/promo/demo_meta_short.json
+
+# Voice-over source & build intermediates
+voice-over.mp4
+assets/promo/build_vo/
+assets/promo/demo_vo.mp4
+assets/promo/promo_vo.html

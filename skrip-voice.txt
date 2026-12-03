@@ -1,0 +1,13 @@
+Saya Prima Aldrin Hasan akan menjelaskan bagaimana caranya komputer bisa mendengar atau mengenali kata dengan DFT dan DWT
+
+Mirip seperti manusia, jika pendengaran manusia bisa membedakan antara kata 1 dan kata lain, maka komputer juga begitu.
+
+Komputer mengenali suara dengan cara melihat gelombang. Pada DFT komputer melihat frekuensinya, pada DWT Komputer melihat komponen suaranya yang sudah dipecah
+
+Dengan Metode Random Forest, komputer belajar bunyi dari setiap kata, kata itu diberi label bunyinya apa, komputer pun mempelajarinya
+
+Berdasarkan percobaan, DFT ternyata lebih akurat dalam mengenali bunyi kata, ini karena DFT memiliki proses yang lebih detail dalam mengenali komponen suara
+
+Web app penerapannya bisa teman-teman akses untuk pembelajaran, masukkan audio dan tes apakah sistemnya bisa mengenali kata
+
+Scan QR Code dibawah ini untuk akses mini-projectnya, Selamat belajar

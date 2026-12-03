@@ -1,0 +1,99 @@
+1
+00:00:00,350 --> 00:00:03,070
+Saya Prima Aldrin Hasan akan menjelaskan
+
+2
+00:00:03,090 --> 00:00:05,590
+bagaimana caranya komputer bisa mendengar
+
+3
+00:00:05,610 --> 00:00:07,720
+atau mengenali kata dengan DFT dan DWT
+
+4
+00:00:08,500 --> 00:00:10,370
+Mirip seperti manusia, jika pendengaran
+
+5
+00:00:10,390 --> 00:00:12,650
+manusia bisa membedakan antara kata 1 dan
+
+6
+00:00:12,670 --> 00:00:14,520
+kata lain, maka komputer juga begitu.
+
+7
+00:00:15,460 --> 00:00:17,190
+Komputer mengenali suara dengan cara
+
+8
+00:00:17,210 --> 00:00:19,670
+melihat gelombang. Pada DFT komputer
+
+9
+00:00:19,690 --> 00:00:22,050
+melihat frekuensinya, pada DWT komputer
+
+10
+00:00:22,070 --> 00:00:23,910
+melihat komponen suaranya yang sudah
+
+11
+00:00:23,930 --> 00:00:24,900
+dipecah
+
+12
+00:00:24,900 --> 00:00:26,610
+Dengan Metode Random Forest, komputer
+
+13
+00:00:26,630 --> 00:00:29,230
+belajar bunyi dari setiap kata, kata itu
+
+14
+00:00:29,250 --> 00:00:31,250
+diberi label bunyinya apa, komputer pun
+
+15
+00:00:31,270 --> 00:00:32,520
+mempelajarinya
+
+16
+00:00:32,680 --> 00:00:34,670
+Berdasarkan percobaan, DFT ternyata lebih
+
+17
+00:00:34,690 --> 00:00:36,810
+akurat dalam mengenali bunyi kata, ini
+
+18
+00:00:36,830 --> 00:00:38,690
+karena DFT memiliki proses yang lebih
+
+19
+00:00:38,710 --> 00:00:40,440
+detail dalam mengenali komponen suara
+
+20
+00:00:41,620 --> 00:00:43,390
+Web app penerapannya bisa teman-teman
+
+21
+00:00:43,410 --> 00:00:45,710
+akses untuk pembelajaran, masukkan audio
+
+22
+00:00:45,730 --> 00:00:48,710
+dan tes apakah sistemnya bisa mengenali
+
+23
+00:00:48,730 --> 00:00:49,700
+kata
+
+24
+00:00:49,700 --> 00:00:51,830
+Scan QR Code dibawah ini untuk akses
+
+25
+00:00:51,850 --> 00:00:55,520
+mini-projectnya, Selamat belajar
